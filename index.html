@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF4D8D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Petal & Pearl" />
+  <title>PETAL & PEARL | Princess Fashion App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg: #FFF5F8;
+      --pink-soft: #FFE4EE;
+      --pink-mid: #FF9EBB;
+      --pink-hot: #FF4D8D;
+      --pink-deep: #C9184A;
+      --text-dark: #3D1E2B;
+      --text-muted: #8A5A6E;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #FFF0F5 0%, #FFE6F0 50%, #FFF7FA 100%);
+      color: var(--text-dark);
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+
+    /* Floating Sparkles */
+    .sparkles-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .sparkle { position: absolute; bottom: -30px; font-size: 15px; opacity: 0.7; animation: floatUp linear infinite; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Top Ribbon */
+    .ribbon-bar {
+      background: linear-gradient(90deg, #FF75A0, #FF4D8D, #FF75A0);
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    /* Install App Banner */
+    .install-strip {
+      background: #4A152B;
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      position: relative;
+      z-index: 10;
+    }
+    .install-btn {
+      background: #FF4D8D;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 245, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid #FFD1E1;
+      padding: 10px 14px;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-pill {
+      background: #fff;
+      border: 1.5px solid #FFC2D6;
+      color: var(--pink-deep);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-pill {
+      background: linear-gradient(135deg, #FF5C97, #FF2E79);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 5px 12px rgba(255, 77, 141, 0.32);
+    }
+    .cart-badge { background: #fff; color: var(--pink-deep); padding: 1px 6px; border-radius: 10px; font-size: 10.5px; }
+    .search-wrap {
+      margin-top: 8px;
+      background: #fff;
+      border: 1.5px solid #FFC2D6;
+      border-radius: 22px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .search-wrap input { border: none; outline: none; width: 100%; font-family: inherit; font-size: 12.5px; color: var(--text-dark); }
+
+    /* Movie Hero Banner */
+    .movie-hero {
+      margin: 12px 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FFD6E5 0%, #FFB3D0 50%, #FFE5F0 100%);
+      border: 2px solid #FFFFFF;
+      padding: 16px 14px;
+      box-shadow: 0 12px 26px rgba(255, 105, 155, 0.22);
+      position: relative;
+      z-index: 5;
+    }
+    .movie-scene { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 140px; }
+    .scene-text { flex: 1; }
+    .scene-tag { display: inline-block; background: rgba(255,255,255,0.88); color: var(--pink-deep); font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 16px; margin-bottom: 5px; }
+    .scene-title { font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.2; color: #4A152B; margin-bottom: 5px; }
+    .scene-sub { font-size: 11.5px; color: #702946; font-weight: 600; margin-bottom: 10px; }
+    .scene-btn { background: #4A152B; color: #fff; border: none; padding: 7px 14px; border-radius: 18px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .scene-art { width: 115px; height: 130px; flex-shrink: 0; animation: floatArt 3s ease-in-out infinite; }
+    .scene-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(201, 24, 74, 0.2)); }
+    @keyframes floatArt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .movie-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+    .m-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.65); border: none; cursor: pointer; }
+    .m-dot.active { width: 20px; border-radius: 5px; background: var(--pink-deep); }
+
+    /* Categories */
+    .cat-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 12px; scrollbar-width: none; position: relative; z-index: 5; }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: #fff;
+      border: 1.5px solid #FFD1E1;
+      border-radius: 20px;
+      padding: 7px 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: linear-gradient(135deg, #FF6B9D, #FF3E81); color: #fff; border-color: transparent; }
+
+    /* Grid */
+    .grid-header { padding: 2px 16px 10px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 5; }
+    .grid-header h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--pink-deep); }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; position: relative; z-index: 5; }
+    @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(4, 1fr); max-width: 1120px; margin: 0 auto; } }
+
+    .cute-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1.5px solid #FFE0EC;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(255, 143, 177, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .art-box {
+      background: linear-gradient(180deg, #FFF5F8 0%, #FFE8F0 100%);
+      aspect-ratio: 1/1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .art-box img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 5px 8px rgba(201, 24, 74, 0.14)); }
+    .love-tag { position: absolute; top: 8px; left: 8px; background: #fff; color: var(--pink-deep); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+    .wish-btn { position: absolute; top: 7px; right: 7px; width: 27px; height: 27px; border-radius: 50%; background: #fff; border: none; font-size: 13px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .item-cat { font-size: 9.5px; font-weight: 700; color: var(--pink-hot); text-transform: uppercase; }
+    .item-title { font-size: 12.5px; font-weight: 700; color: var(--text-dark); margin: 2px 0 5px; line-height: 1.3; }
+    .price-line { display: flex; align-items: baseline; gap: 5px; margin-bottom: 8px; margin-top: auto; }
+    .price-now { font-size: 15px; font-weight: 700; color: var(--pink-deep); }
+    .price-mrp { font-size: 10.5px; color: var(--text-muted); text-decoration: line-through; }
+    .add-cart-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #FF75A0, #FF4D8D);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .cute-toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #4A152B;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      white-space: nowrap;
+    }
+    .cute-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 21, 43, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 180;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 640px) { .modal-bg { align-items: center; } }
+    .modal-card {
+      background: #FFF9FB;
+      width: 100%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 18px;
+      border-top: 3px solid #FF9EBB;
+    }
+    @media (min-width: 640px) { .modal-card { border-radius: 22px; } }
+
+    .size-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .size-chip {
+      border: 1.5px solid #FFB3C6;
+      background: #fff;
+      color: var(--text-dark);
+      padding: 6px 13px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .size-chip.selected { background: var(--pink-deep); color: #fff; border-color: var(--pink-deep); }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #FFC2D6;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #FF5C97, #C9184A);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .wa-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Bottom Nav */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid #FFD1E1;
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 0;
+      z-index: 95;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--pink-deep); }
+  </style>
+</head>
+<body>
+
+  <div class="sparkles-layer" id="sparklesLayer"></div>
+  <div class="cute-toast" id="cuteToast">💖 Added!</div>
+
+  <div class="ribbon-bar">🎀 USE CODE: PRINCESS15 FOR EXTRA 15% OFF • FREE GIFT ABOVE ₹999 🎀</div>
+
+  <!-- Install App Strip -->
+  <div class="install-strip" id="installStrip">
+    <span>👑 Get Petal & Pearl Mobile App</span>
+    <button class="install-btn" onclick="triggerInstall()">📲 Install App</button>
+  </div>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">👑 Petal & Pearl</div>
+      <div class="header-actions">
+        <button class="icon-pill" id="userBtn" onclick="openProfile()">👤 Sign In</button>
+        <button class="cart-pill" onclick="openCart()">👜 <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span>🌸</span>
+      <input type="text" id="searchBox" placeholder="Search dresses, tops, skirts, heels, bags..." oninput="renderGrid()">
+    </div>
+  </header>
+
+  <section class="movie-hero">
+    <div class="movie-scene" id="movieScene"></div>
+    <div class="movie-dots" id="movieDots"></div>
+  </section>
+
+  <div class="cat-row" id="catRow"></div>
+
+  <div class="grid-header">
+    <h2 id="sectionTitle">✨ Trending Outfits & More</h2>
+    <span style="font-size:11.5px; font-weight:700; color:#8A5A6E;" id="styleCount">10 Styles</span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Universal Modal (Quick View / Size / Cart / Login / Wishlist) -->
+  <div class="modal-bg" id="appModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="modalBody"></div>
+  </div>
+
+  <nav class="bottom-bar">
+    <button class="tab-btn active" onclick="filterCat('All')"><span>🏰</span>Home</button>
+    <button class="tab-btn" onclick="filterCat('Clothes')"><span>👗</span>Clothes</button>
+    <button class="tab-btn" onclick="filterCat('Shoes')"><span>👠</span>Shoes</button>
+    <button class="tab-btn" onclick="openWishlist()"><span>💗</span>Wishlist</button>
+    <button class="tab-btn" onclick="openProfile()"><span>👤</span>Account</button>
+  </nav>
+
+  <script>
+    // Dynamic PWA Manifest & App Icon Generator
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="115" fill="#FF4D8D"/>
+        <path d="M110 340 L145 190 L215 260 L256 150 L297 260 L367 190 L402 340 Z" fill="#FFE4EE"/>
+        <circle cx="256" cy="135" r="22" fill="#FFD166"/>
+        <text x="256" y="425" font-family="sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P&amp;P</text>
+      </svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
+      const manifest = {
+        name: "Petal & Pearl Princess Store",
+        short_name: "Petal & Pearl",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#FFF5F8",
+        theme_color: "#FF4D8D",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById("modalBody").innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-family:'Playfair Display',serif; color:#C9184A;">📲 Install Petal & Pearl App</h3>
+            <button onclick="closeModal()" style="border:none; background:none; font-size:20px;">✕</button>
+          </div>
+          <p style="font-size:13px; line-height:1.5; color:#3D1E2B; margin-bottom:12px;">
+            Add <b>Petal & Pearl</b> directly to your phone's Home Screen in 2 taps:
+          </p>
+          <div style="background:#FFE4EE; padding:12px; border-radius:14px; font-size:12.5px; line-height:1.6;">
+            <b>Android (Chrome):</b> Tap the <b>3 dots (⋮)</b> at the top-right &rarr; tap <b>"Add to Home screen"</b> or <b>"Install app"</b>.<br><br>
+            <b>iPhone (Safari):</b> Tap the <b>Share</b> icon &rarr; tap <b>"Add to Home Screen"</b>.
+          </div>
+          <button class="primary-btn" onclick="closeModal()">Got It, Princess! 👑</button>
+        `;
+        document.getElementById("appModal").classList.add("open");
+      }
+    }
+
+    function makeArt(type, c1, c2) {
+      const arts = {
+        dress1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M78 36 L85 62 L115 62 L122 36" stroke="${c2}" stroke-width="4" fill="none"/><path d="M76 60 Q100 72 124 60 L118 96 L82 96 Z" fill="${c1}"/><path d="M82 96 L118 96 L158 168 Q100 182 42 168 Z" fill="${c2}"/><circle cx="100" cy="100" r="6" fill="#FFF"/></svg>`,
+        corset: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M72 45 L72 72 M128 45 L128 72" stroke="${c2}" stroke-width="4"/><path d="M66 72 Q100 88 134 72 L126 146 Q100 158 74 146 Z" fill="${c1}"/><path d="M92 84 L108 94 M108 84 L92 94 M92 104 L108 114 M108 104 L92 114" stroke="#FFF" stroke-width="3"/></svg>`,
+        coord: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="66" y="48" width="68" height="36" rx="10" fill="${c1}"/><path d="M68 94 L132 94 L146 154 Q100 164 54 154 Z" fill="${c2}"/><path d="M60 144 Q100 154 140 144" stroke="#FFF" stroke-width="3" fill="none"/></svg>`,
+        dress2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="68" cy="64" rx="14" ry="18" fill="${c1}"/><ellipse cx="132" cy="64" rx="14" ry="18" fill="${c1}"/><rect x="76" y="56" width="48" height="42" rx="10" fill="${c2}"/><path d="M76 98 L124 98 L148 166 Q100 176 52 166 Z" fill="${c1}"/></svg>`,
+        heels: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M42 135 Q75 135 95 102 L112 102 L112 152 L102 152 L102 122 Q80 152 40 152 Q30 144 42 135 Z" fill="${c2}"/><circle cx="66" cy="126" r="7" fill="#FFF"/></svg>`,
+        sneakers: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="132" width="128" height="20" rx="10" fill="#FFF" stroke="${c2}" stroke-width="2.5"/><path d="M40 132 Q45 92 86 92 L112 110 Q148 112 160 132 Z" fill="${c1}"/></svg>`,
+        bag1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M74 74 Q100 32 126 74" stroke="${c2}" stroke-width="6" fill="none"/><rect x="48" y="74" width="104" height="82" rx="22" fill="${c1}"/><circle cx="100" cy="110" r="9" fill="#FFF"/></svg>`,
+        bag2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M66 78 C66 44, 134 44, 134 78" stroke="#F4A261" stroke-width="4" stroke-dasharray="5 4" fill="none"/><path d="M100 156 C55 128, 44 86, 72 74 C88 68, 100 84, 100 84 C100 84, 112 68, 128 74 C156 86, 145 128, 100 156 Z" fill="${c2}"/></svg>`,
+        tiara: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M42 132 L54 84 L82 110 L100 66 L118 110 L146 84 L158 132 Z" fill=
