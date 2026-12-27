@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PETAL & PEARL | Cute Princess Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg: #FFF5F8;
+      --pink-soft: #FFE4EE;
+      --pink-mid: #FF9EBB;
+      --pink-hot: #FF4D8D;
+      --pink-deep: #C9184A;
+      --gold-accent: #F4A261;
+      --text-dark: #3D1E2B;
+      --text-muted: #8A5A6E;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #FFF0F5 0%, #FFE6F0 50%, #FFF7FA 100%);
+      color: var(--text-dark);
+      padding-bottom: 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Sparkles & Hearts Background Animation */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0.75;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(-105vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Top Ribbon Banner */
+    .ribbon-bar {
+      background: linear-gradient(90deg, #FF75A0, #FF4D8D, #FF75A0);
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      text-align: center;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 10;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    /* Sticky Cute Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 245, 248, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid #FFD1E1;
+      padding: 10px 14px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crown-bounce {
+      display: inline-block;
+      animation: bounceCute 2s ease-in-out infinite;
+    }
+    @keyframes bounceCute {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+    .cart-pill {
+      background: linear-gradient(135deg, #FF5C97, #FF2E79);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 15px rgba(255, 77, 141, 0.35);
+      transition: transform 0.2s;
+    }
+    .cart-pill:active { transform: scale(0.94); }
+    .cart-badge {
+      background: #fff;
+      color: var(--pink-deep);
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .search-wrap {
+      margin-top: 9px;
+      background: #fff;
+      border: 1.5px solid #FFC2D6;
+      border-radius: 24px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(255, 158, 187, 0.15);
+    }
+    .search-wrap input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-dark);
+      background: transparent;
+    }
+
+    /* Animated Princess Movie Hero Stage */
+    .movie-hero {
+      margin: 14px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #FFD6E5 0%, #FFB3D0 50%, #FFE5F0 100%);
+      border: 2px solid #FFFFFF;
+      padding: 20px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(255, 105, 155, 0.25);
+      z-index: 5;
+    }
+    .movie-scene {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 155px;
+    }
+    .scene-text { flex: 1; z-index: 2; }
+    .scene-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.85);
+      color: var(--pink-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .scene-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      line-height: 1.2;
+      color: #4A152B;
+      margin-bottom: 6px;
+      animation: fadeSlide 0.5s ease;
+    }
+    .scene-sub {
+      font-size: 12px;
+      color: #702946;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .scene-btn {
+      background: #4A152B;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(74, 21, 43, 0.25);
+    }
+    .scene-art {
+      width: 130px;
+      height: 145px;
+      flex-shrink: 0;
+      animation: floatArt 3s ease-in-out infinite;
+    }
+    .scene-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(201, 24, 74, 0.22));
+    }
+    @keyframes floatArt {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .movie-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .m-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .m-dot.active { width: 22px; border-radius: 6px; background: var(--pink-deep); }
+
+    /* Cute Category Bubbles */
+    .cat-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 14px 14px;
+      scrollbar-width: none;
+      position: relative;
+      z-index: 5;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: #fff;
+      border: 1.5px solid #FFD1E1;
+      border-radius: 22px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 158, 187, 0.15);
+      transition: 0.2s;
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #FF6B9D, #FF3E81);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    /* Product Grid */
+    .grid-header {
+      padding: 4px 16px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+    }
+    .grid-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      color: var(--pink-deep);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 5;
+    }
+    @media (min-width: 768px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); max-width: 1120px; margin: 0 auto; }
+    }
+    .cute-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1.5px solid #FFE0EC;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(255, 143, 177, 0.16);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .cute-card:hover { transform: translateY(-5px) scale(1.01); }
+    .art-box {
+      background: linear-gradient(180deg, #FFF5F8 0%, #FFE8F0 100%);
+      aspect-ratio: 1/1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .art-box img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 6px 10px rgba(201, 24, 74, 0.15));
+    }
+    .cute-card:hover .art-box img { transform: scale(1.08) rotate(-2deg); }
+    .love-tag {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: #fff;
+      color: var(--pink-deep);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .card-body {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .item-cat {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--pink-hot);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 3px 0 6px;
+      line-height: 1.3;
+    }
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 9px;
+      margin-top: auto;
+    }
+    .price-now { font-size: 15.5px; font-weight: 700; color: var(--pink-deep); }
+    .price-mrp { font-size: 11px; color: var(--text-muted); text-decoration: line-through; }
+    .add-cart-btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #FF75A0, #FF4D8D);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 141, 0.28);
+      transition: transform 0.15s;
+    }
+    .add-cart-btn:active { transform: scale(0.95); }
+
+    /* Toast Notification */
+    .cute-toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #4A152B;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(74, 21, 43, 0.3);
+      white-space: nowrap;
+    }
+    .cute-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Cart & Quick View Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 21, 43, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 150;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 640px) { .modal-bg { align-items: center; } }
+    .modal-card {
+      background: #FFF9FB;
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 26px 26px 0 0;
+      padding: 20px;
+      border-top: 3px solid #FF9EBB;
+      animation: popUp 0.25s ease-out;
+    }
+    @media (min-width: 640px) { .modal-card { border-radius: 24px; } }
+    @keyframes popUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .wa-order-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.3);
+    }
+    .upi-order-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #FF5C97, #C9184A);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    /* Bottom Nav */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid #FFD1E1;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 95;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--pink-deep); }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Cute Sparkles -->
+  <div class="sparkles-layer" id="sparklesLayer"></div>
+  <div class="cute-toast" id="cuteToast">💖 Added to your Princess Bag!</div>
+
+  <div class="ribbon-bar">🎀 WELCOME PRINCESS • FREE GIFT BOX ON ORDERS ABOVE ₹999 🎀</div>
+
+  <header>
+    <div class="header-top">
+      <div class="brand"><span class="crown-bounce">👑</span> Petal & Pearl</div>
+      <button class="cart-pill" onclick="openCart()">
+        👜 Bag <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+    <div class="search-wrap">
+      <span>🌸</span>
+      <input type="text" id="searchBox" placeholder="Search cute heels, bow bags, pearl clips, dresses..." oninput="renderGrid()">
+    </div>
+  </header>
+
+  <!-- Animated Princess Movie Story Carousel -->
+  <section class="movie-hero">
+    <div class="movie-scene" id="movieScene"></div>
+    <div class="movie-dots" id="movieDots"></div>
+  </section>
+
+  <!-- Category Pills -->
+  <div class="cat-row" id="catRow"></div>
+
+  <!-- Product Catalog -->
+  <div class="grid-header">
+    <h2 id="sectionTitle">✨ Princess Wardrobe</h2>
+    <span style="font-size:12px; font-weight:700; color:#8A5A6E;" id="styleCount">8 Cute Items</span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Cart Drawer Modal -->
+  <div class="modal-bg" id="cartModal" onclick="if(event.target===this) closeCart()">
+    <div class="modal-card" id="cartBody"></div>
+  </div>
+
+  <!-- Bottom Mobile Navigation -->
+  <nav class="bottom-bar">
+    <button class="tab-btn active" onclick="filterCat('All')"><span>🏰</span>All</button>
+    <button class="tab-btn" onclick="filterCat('Dresses')"><span>👗</span>Dresses</button>
+    <button class="tab-btn" onclick="filterCat('Shoes')"><span>👠</span>Shoes</button>
+    <button class="tab-btn" onclick="filterCat('Bags')"><span>👜</span>Bags</button>
+    <button class="tab-btn" onclick="filterCat('Accessories')"><span>🎀</span>Jewelry</button>
+  </nav>
+
+  <script>
+    // Custom High-Detail Cute Vector Illustrations (Offline-Proof)
+    function makeCuteIllustration(type, c1, c2) {
+      const arts = {
+        dress1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M78 36 L85 62 L115 62 L122 36" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M76 60 Q100 72 124 60 L118 96 L82 96 Z" fill="${c1}"/>
+          <path d="M82 96 L118 96 L158 168 Q100 182 42 168 Z" fill="${c2}"/>
+          <path d="M82 96 Q100 106 118 96" stroke="#FFF" stroke-width="4" fill="none"/>
+          <circle cx="100" cy="100" r="6" fill="#FFF"/>
+          <circle cx="75" cy="140" r="4" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="125" cy="145" r="4" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="100" cy="155" r="5" fill="rgba(255,255,255,0.6)"/>
+        </svg>`,
+        dress2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="68" cy="64" rx="14" ry="18" fill="${c1}"/>
+          <ellipse cx="132" cy="64" rx="14" ry="18" fill="${c1}"/>
+          <rect x="76" y="56" width="48" height="42" rx="10" fill="${c2}"/>
+          <path d="M76 98 L124 98 L148 166 Q100 176 52 166 Z" fill="${c1}"/>
+          <path d="M62 156 Q80 166 100 156 Q120 166 138 156" stroke="#FFF" stroke-width="3.5" fill="none"/>
+        </svg>`,
+        heels: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M42 135 Q75 135 95 102 L112 102 L112 152 L102 152 L102 122 Q80 152 40 152 Q30 144 42 135 Z" fill="${c2}"/>
+          <path d="M42 135 Q62 124 85 128" stroke="${c1}" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="66" cy="126" r="7" fill="#FFF"/>
+          <path d="M58 126 L74 126" stroke="${c2}" stroke-width="3"/>
+          <path d="M98 92 L112 92" stroke="${c1}" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+        sneakers: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="132" width="128" height="20" rx="10" fill="#FFF" stroke="${c2}" stroke-width="2.5"/>
+          <path d="M40 132 Q45 92 86 92 L112 110 Q148 112 160 132 Z" fill="${c1}"/>
+          <path d="M88 102 L104 108 M96 110 L112 116" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M62 115 L72 108 L76 118 Z" fill="#FFF"/>
+        </svg>`,
+        bag1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M74 74 Q100 32 126 74" stroke="${c2}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="48" y="74" width="104" height="82" rx="22" fill="${c1}"/>
+          <path d="M48 96 Q100 124 152 96" fill="${c2}"/>
+          <circle cx="100" cy="110" r="9" fill="#FFF"/>
+          <path d="M88 106 L100 110 L88 114 Z M112 106 L100 110 L112 114 Z" fill="${c1}"/>
+        </svg>`,
+        bag2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M66 78 C66 44, 134 44, 134 78" stroke="#F4A261" stroke-width="4" stroke-dasharray="5 4" fill="none"/>
+          <path d="M100 156 C55 128, 44 86, 72 74 C88 68, 100 84, 100 84 C100 84, 112 68, 128 74 C156 86, 145 128, 100 156 Z" fill="${c2}"/>
+          <circle cx="100" cy="108" r="7" fill="#FFF"/>
+        </svg>`,
+        tiara: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M42 132 L54 84 L82 110 L100 66 L118 110 L146 84 L158 132 Z" fill="${c1}" stroke="${c2}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="100" cy="62" r="7" fill="#FFF"/>
+          <circle cx="54" cy="80" r="5" fill="#FFF"/>
+          <circle cx="146" cy="80" r="5" fill="#FFF"/>
+          <polygon points="100,96 107,108 100,120 93,108" fill="#FFF"/>
+        </svg>`,
+        clips: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M52 82 L148 82" stroke="#F4A261" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="66" cy="82" r="9" fill="#FFF" stroke="${c2}" stroke-width="2"/>
+          <circle cx="88" cy="82" r="11" fill="#FFF" stroke="${c2}" stroke-width="2"/>
+          <circle cx="112" cy="82" r="11" fill="#FFF" stroke="${c2}" stroke-width="2"/>
+          <circle cx="134" cy="82" r="9" fill="#FFF" stroke="${c2}" stroke-width="2"/>
+          <path d="M62 126 Q100 152 138 126" stroke="${c2}" stroke-width="3" fill="none"/>
+          <circle cx="100" cy="142" r="10" fill="${c1}"/>
+        </svg>`
+      };
+      return "data:image/svg+xml;utf8
