@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF4D8D" />
+  <title>PETAL & PEARL | Princess Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Quicksand', sans-serif; background: #FFF0F5; color: #3D1E2B; padding-bottom: 78px; }
+    .top-bar { background: linear-gradient(90deg, #FF75A0, #FF4D8D); color: #fff; font-size: 11px; font-weight: 700; padding: 6px; text-align: center; }
+    .app-bar { background: #4A152B; color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .app-btn { background: #FF4D8D; color: #fff; border: none; padding: 5px 12px; border-radius: 14px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
+    header { position: sticky; top: 0; z-index: 50; background: #FFF5F8; border-bottom: 1.5px solid #FFD1E1; padding: 10px 14px; }
+    .h-row { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #C9184A; }
+    .h-btns { display: flex; gap: 6px; }
+    .pill { background: #fff; border: 1.5px solid #FFC2D6; color: #C9184A; padding: 6px 11px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .bag-pill { background: #FF3E81; color: #fff; border: none; padding: 6px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .search { margin-top: 8px; width: 100%; padding: 8px 12px; border: 1.5px solid #FFC2D6; border-radius: 20px; font-family: inherit; font-size: 13px; outline: none; }
+    .hero { margin: 12px 14px; border-radius: 20px; background: linear-gradient(135deg, #FFD6E5, #FFB3D0); border: 2px solid #fff; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 19px; color: #4A152B; margin: 4px 0 6px; }
+    .hero p { font-size: 11.5px; color: #702946; margin-bottom: 10px; }
+    .hero-btn { background: #4A152B; color: #fff; border: none; padding: 7px 14px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 12px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat { background: #fff; border: 1.5px solid #FFD1E1; border-radius: 18px; padding: 7px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .cat.active { background: #FF4D8D; color: #fff; border-color: #FF4D8D; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
+    @media(min-width:768px){ .grid { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: #fff; border-radius: 18px; border: 1.5px solid #FFE0EC; overflow: hidden; display: flex; flex-direction: column; }
+    .img-wrap { background: #FFE8F0; aspect-ratio: 1/1; position: relative; display: flex; align-items: center; justify-content: center; padding: 10px; cursor: pointer; }
+    .img-wrap img { width: 86%; height: 86%; object-fit: contain; }
+    .tag { position: absolute; top: 8px; left: 8px; background: #fff; color: #C9184A; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+    .wish { position: absolute; top: 7px; right: 7px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: none; font-size: 14px; cursor: pointer; }
+    .info { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .c-cat { font-size: 10px; color: #FF4D8D; font-weight: 700; text-transform: uppercase; }
+    .c-title { font-size: 13px; font-weight: 700; margin: 3px 0 6px; }
+    .c-price { font-size: 15px; font-weight: 700; color: #C9184A; margin-top: auto; margin-bottom: 8px; }
+    .c-price span { font-size: 11px; color: #8A5A6E; text-decoration: line-through; margin-left: 4px; }
+    .btn-add { width: 100%; padding: 9px; border: none; border-radius: 12px; background: linear-gradient(135deg, #FF75A0, #FF4D8D); color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .modal { position: fixed; inset: 0; background: rgba(74,21,43,0.55); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .sheet { background: #FFF9FB; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 18px; border-top: 3px solid #FF9EBB; }
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .sz { border: 1.5px solid #FFB3C6; background: #fff; padding: 7px 14px; border-radius: 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .sz.sel { background: #C9184A; color: #fff; border-color: #C9184A; }
+    .inp { width: 100%; padding: 10px 12px; border: 1.5px solid #FFC2D6; border-radius: 12px; font-family: inherit; font-size: 13px; margin-bottom: 10px; }
+    .btn-main { width: 100%; padding: 12px; border: none; border-radius: 14px; background: #C9184A; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .btn-wa { width: 100%; padding: 12px; border: none; border-radius: 14px; background: #25D366; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #4A152B; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; z-index: 200; display: none; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1.5px solid #FFD1E1; display: flex; justify-content: space-around; padding: 8px 0; z-index: 60; }
+    .nav button { background: none; border: none; font-family: inherit; font-size: 10.5px; font-weight: 700; color: #8A5A6E; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <div class="top-bar">🎀 CODE: PRINCESS15 FOR 15% OFF • FREE GIFT ABOVE ₹999 🎀</div>
+  <div class="app-bar">
+    <span>👑 Petal & Pearl Mobile App</span>
+    <button class="app-btn" onclick="howToInstall()">📲 Install App</button>
+  </div>
+  <header>
+    <div class="h-row">
+      <div class="logo">👑 Petal & Pearl</div>
+      <div class="h-btns">
+        <button class="pill" id="uBtn" onclick="openUser()">👤 Sign In</button>
+        <button class="bag-pill" onclick="openBag()">👜 <span id="bCount">0</span></button>
+      </div>
+    </div>
+    <input class="search" id="q" placeholder="🌸 Search dresses, tops, shoes, bags..." oninput="draw()">
+  </header>
+
+  <section class="hero">
+    <div>
+      <span style="background:#fff; color:#C9184A; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">✨ SAVANA-STYLE DROP</span>
+      <h1>Cute Outfits, Heels & Bow Bags</h1>
+      <p>Tap any outfit to pick size & order!</p>
+      <button class="hero-btn" onclick="setCat('Clothes')">Shop Clothes 👗</button>
+    </div>
+    <div id="heroImg" style="width:105px; height:105px; flex-shrink:0;"></div>
+  </section>
+
+  <div class="cats" id="catBar"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="modal" id="modal" onclick="if(event.target===this) closeM()">
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <nav class="nav">
+    <button onclick="setCat('All')"><span>🏰</span>Home</button>
+    <button onclick="setCat('Clothes')"><span>👗</span>Clothes</button>
+    <button onclick="setCat('Shoes')"><span>👠</span>Shoes</button>
+    <button onclick="openWish()"><span>💗</span>Wishlist</button>
+    <button onclick="openUser()"><span>👤</span>Account</button>
+  </nav>
+
+  <script>
+    function svg(t, c1, c2) {
+      const m = {
+        d1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M76 60 Q100 72 124 60 L118 96 L82 96 Z" fill="${c1}"/><path d="M82 96 L118 96 L158 168 Q100 182 42 168 Z" fill="${c2}"/><circle cx="100" cy="100" r="6" fill="#FFF"/></svg>`,
+        d2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M66 72 Q100 88 134 72 L126 146 Q100 158 74 146 Z" fill="${c1}"/><path d="M92 84 L108 94 M108 84 L92 94" stroke="#FFF" stroke-width="4"/></svg>`,
+        d3: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="66" y="48" width="68" height="36" rx="10" fill="${c1}"/><path d="M68 94 L132 94 L146 154 Q100 164 54 154 Z" fill="${c2}"/></svg>`,
+        s1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M42 135 Q75 135 95 102 L112 102 L112 152 L102 152 L102 122 Q80 152 40 152 Z" fill="${c2}"/><circle cx="66" cy="126" r="7" fill="#FFF"/></svg>`,
+        s2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="132" width="128" height="20" rx="10" fill="#FFF" stroke="${c2}" stroke-width="3"/><path d="M40 132 Q45 92 86 92 L112 110 Q148 112 160 132 Z" fill="${c1}"/></svg>`,
+        b1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M74 74 Q100 32 126 74" stroke="${c2}" stroke-width="6" fill="none"/><rect x="48" y="74" width="104" height="82" rx="22" fill="${c1}"/><circle cx="100" cy="110" r="9" fill="#FFF"/></svg>`,
+        b2: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 156 C55 128, 44 86, 72 74 C88 68, 100 84, 100 84 C100 84, 112 68, 128 74 C156 86, 145 128, 100 156 Z" fill="${c2}"/></svg>`,
+        a1: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M42 132 L54 84 L82 110 L100 66 L118 110 L146 84 L158 132 Z" fill="${c1}" stroke="${c2}" stroke-width="3"/></svg>`
+      };
+      return "data:image/svg+xml;utf8," + encodeURIComponent(m[t]);
+    }
+
+    const items = [
+      { id: 1, title: "Strawberry Tulle Princess Gown", cat: "Clothes", price: 1199, mrp: 2199, tag: "✨ BESTSELLER", sizes: ["XS", "S", "M", "L", "XL"], img: svg("d1", "#FF8FB1", "#FF4D8D") },
+      { id: 2, title: "Coquette Lace Corset Top", cat: "Clothes", price: 649, mrp: 1299, tag: "🔥 VIRAL", sizes: ["XS", "S", "M", "L"], img: svg("d2", "#FF75A0", "#C9184A") },
+      { id: 3, title: "Ruffle Skirt & Crop Co-ord", cat: "Clothes", price: 999, mrp: 1899, tag: "🌸 NEW", sizes: ["XS", "S", "M", "L", "XL"], img: svg("d3", "#FFB3C6", "#FF4D8D") },
+      { id: 4, title: "Puff-Sleeve Doll Mini Dress", cat: "Clothes", price: 899, mrp: 1699, tag: "🎀 CUTE", sizes: ["XS", "S", "M", "L"], img: svg("d1", "#FFC2D1", "#FB6F92") },
+      { id: 5, title: "Mary Jane Bow Ribbon Heels", cat: "Shoes", price: 899, mrp: 1599, tag: "👠 TOP PICK", sizes: ["UK 4", "UK 5", "UK 6", "UK 7"], img: svg("s1", "#FF9EBB", "#C9184A") },
+      { id: 6, title: "Cloud Kawaii Sneakers", cat: "Shoes", price: 1099, mrp: 1999, tag: "☁️ COMFY", sizes: ["UK 4", "UK 5", "UK 6", "UK 7"], img: svg("s2", "#FF85A1", "#E05780") },
+      { id: 7, title: "Satin Bow Mini Handbag", cat: "Bags", price: 749, mrp: 1399, tag: "👜 TRENDING", sizes: ["Free Size"], img: svg("b1", "#FFB3C6", "#FF4D8D") },
+      { id: 8, title: "Sweetheart Crossbody Bag", cat: "Bags", price: 699, mrp: 1299, tag: "💖 LOVED", sizes: ["Free Size"], img: svg("b2", "#FF758F", "#C9184A") },
+      { id: 9, title: "Crystal Swan Princess Tiara", cat: "Accessories", price: 399, mrp: 799, tag: "👑 ROYAL", sizes: ["Free Size"], img: svg("a1", "#FFD166", "#F4A261") }
+    ];
+
+    let curCat = "All", curSize = "", off = false;
+    let bag = JSON.parse(localStorage.getItem("pp_bag") || "[]");
+    let wish = JSON.parse(localStorage.getItem("pp_w") || "[]");
+    let usr = JSON.parse(localStorage.getItem("pp_u") || "null");
+    let ords = JSON.parse(localStorage.getItem("pp_o") || "[]");
+
+    function sync() {
+      localStorage.setItem("pp_bag", JSON.stringify(bag));
+      localStorage.setItem("pp_w", JSON.stringify(wish));
+      localStorage.setItem("pp_u", JSON.stringify(usr));
+      localStorage.setItem("pp_o", JSON.stringify(ords));
+      document.getElementById("bCount").innerText = bag.reduce((a, b) => a + b.qty, 0);
+      document.getElementById("uBtn").innerText = usr ? "👑 " + usr.name.split(" ")[0] : "👤 Sign In";
+    }
+
+    function msg(t) {
+      const el = document.getElementById("toast");
+      el.innerText = t; el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 1800);
+    }
+
+    function setCat(c) { curCat = c; drawCats(); draw(); }
+
+    function drawCats() {
+      const list = ["All", "Clothes", "Shoes", "Bags", "Accessories"];
+      document.getElementById("catBar").innerHTML = list.map(c =>
+        `<button class="cat ${curCat===c?'active':''}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function toggleW(id) {
+      if (wish.includes(id)) { wish = wish.filter(x => x !== id); msg("💔 Removed"); }
+      else { wish.push(id); msg("💗 Saved to Wishlist!"); }
+      sync(); draw();
+    }
+
+    function draw() {
+      const q = document.getElementById("q").value.toLowerCase();
+      const f = items.filter(x => (curCat === "All" || x.cat === curCat) && (x.title.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q)));
+      document.getElementById("grid").innerHTML = f.map(x => `
+        <div class="card">
+          <div class="img-wrap" onclick="pickItem(${x.id})">
+            <span class="tag">${x.tag}</span>
+            <button class="wish" onclick="event.stopPropagation(); toggleW(${x.id})">${wish.includes(x.id)?'❤️':'🤍'}</button>
+            <img src="${x.img}">
+          </div>
+          <div class="info">
+            <div class="c-cat">${x.cat}</div>
+            <div class="c-title">${x.title}</div>
+            <div class="c-price">₹${x.price}<span>₹${x.mrp}</span></div>
+            <button class="btn-add" onclick="pickItem(${x.id})">Select Size & Add</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pickItem(id) {
+      const p = items.find(x => x.id === id);
+      curSize = p.sizes[0];
+      document.getElementById("sheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <b style="color:#FF4D8D;">${p.tag}</b>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        <div style="text-align:center; background:#FFF0F5; border-radius:14px; padding:10px; margin-bottom:10px;">
+          <img src="${p.img}" style="width:110px; height:110px;">
+        </div>
+        <h3>${p.title}</h3>
+        <div style="font-size:18px; font-weight:700; color:#C9184A; margin:6px 0 10px;">₹${p.price}</div>
+        <b style="font-size:12px;">Select Size:</b>
+        <div class="sizes">${p.sizes.map((s, i) => `<button class="sz ${i===0?'sel':''}" onclick="setSz(this,'${s}')">${s}</button>`).join("")}</div>
+        <button class="btn-main" onclick="addBag(${p.id})">+ Add to Bag 👜</button>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function setSz(b, s) {
+      curSize = s;
+      document.querySelectorAll(".sz").forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel");
+    }
+
+    function addBag(id) {
+      const p = items.find(x => x.id === id);
+      const ex = bag.find(x => x.id === id && x.size === curSize);
+      if (ex) ex.qty++; else bag.push({ ...p, size: curSize, qty: 1 });
+      sync(); closeM(); msg(`💖 Added (${curSize})!`);
+    }
+
+    function openBag() {
+      const sub = bag.reduce((a, b) => a + b.price * b.qty, 0);
+      const disc = off ? Math.round(sub * 0.15) : 0;
+      const tot = sub - disc;
+      document.getElementById("sheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="color:#C9184A;">👑 My Bag</h3>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        ${bag.length === 0 ? '<p style="text-align:center; padding:24px;">Bag is empty 🌸</p>' : `
+          ${bag.map((x, i) => `
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #FFD1E1;">
+              <img src="${x.img}" style="width:42px; height:42px;">
+              <div style="flex:1; font-size:12px;"><b>${x.title}</b><br>Size: ${x.size} • Qty: ${x.qty} • ₹${x.price*x.qty}</div>
+              <button onclick="bag.splice(${i},1); sync(); openBag();" style="border:none; background:none;">🗑️</button>
+            </div>
+          `).join("")}
+          <div style="display:flex; gap:6px; margin:10px 0;">
+            <input id="cp" class="inp" style="margin:0;" placeholder="Code: PRINCESS15" value="${off?'PRINCESS15':''}">
+            <button onclick="if(document.getElementById('cp').value.trim().toUpperCase()==='PRINCESS15'){off=true; msg('🎉 15% OFF!'); openBag();}else{msg('❌ Try PRINCESS15');}" style="background:#4A152B; color:#fff; border:none; padding:0 12px; border-radius:12px; font-weight:700;">Apply</button>
+          </div>
+          <div style="font-size:14px; font-weight:700; color:#C9184A; margin-bottom:10px;">Total: ₹${tot} ${off?'(15% OFF applied)':''}</div>
+          <input id="addr" class="inp" placeholder="Delivery Address & Pincode" value="${usr&&usr.addr?usr.addr:''}">
+          <button class="btn-main" onclick="placeOrd(${tot})">✨ Place Order</button>
+          <button class="btn-wa" onclick="waOrd(${tot})">💬 Order on WhatsApp</button>
+        `}
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function placeOrd(tot) {
+      if (!usr) { msg("📱 Sign in with mobile first!"); openUser(); return; }
+      const a = document.getElementById("addr").value.trim();
+      if (!a) { msg("📍 Enter address!"); return; }
+      usr.addr = a;
+      ords.unshift({ id: "PP" + Math.floor(10000 + Math.random() * 90000), tot, txt: bag.map(x => `${x.title} (${x.size}) x${x.qty}`).join(", ") });
+      bag = []; off = false; sync(); closeM(); msg("👑 Order Placed! Check Account.");
+    }
+
+    function waOrd(tot) {
+      const a = document.getElementById("addr").value.trim() || "Not entered";
+      const t = encodeURIComponent(`👑 *Petal & Pearl Order*\nName: ${usr?usr.name:'Guest'}\nPhone: ${usr?usr.phone:'N/A'}\nAddress: ${a}\nItems: ${bag.map(x=>x.title+' ['+x.size+'] x'+x.qty).join(', ')}\nTotal: ₹${tot}`);
+      window.open(`https://wa.me/919876543210?text=${t}`, "_blank");
+    }
+
+    function openUser() {
+      document.getElementById("sheet").innerHTML = !usr ? `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="color:#C9184A;">👑 Mobile Sign In</h3>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        <input id="un" class="inp" placeholder="Your Name (e.g. Simran)">
+        <input id="up" class="inp" type="tel" maxlength="10" placeholder="10-Digit Mobile Number">
+        <button class="btn-main" onclick="doLogin()">Sign In ✨</button>
+      ` : `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="color:#C9184A;">👑 Hi, ${usr.name}</h3>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        <p style="font-size:12.5px; margin-bottom:12px;">📱 +91 ${usr.phone}</p>
+        <h4 style="margin-bottom:8px;">📦 My Orders (${ords.length})</h4>
+        ${ords.map(o => `<div style="background:#fff; border:1px solid #FFD1E1; padding:8px; border-radius:10px; margin-bottom:6px; font-size:12px;"><b>#${o.id}</b> • ₹${o.tot}<br>${o.txt}</div>`).join("") || '<p style="font
+          margin-top:10px;">Logout</button>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function doLogin() {
+      const n = document.getElementById("un").value.trim();
+      const p = document.getElementById("up").value.trim();
+      if (!n || p.length < 10) { msg("⚠️ Enter name & 10-digit number!"); return; }
+      usr = { name: n, phone: p, addr: "" }; sync(); msg("👑 Signed In!"); openUser();
+    }
+
+    function openWish() {
+      const w = items.filter(x => wish.includes(x.id));
+      document.getElementById("sheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="color:#C9184A;">💗 Wishlist (${w.length})</h3>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        ${w.map(x => `<div style="display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #FFD1E1;"><img src="${x.img}" style="width:42px; height:42px;"><div style="flex:1; font-size:12px;"><b>${x.title}</b><br>₹${x.price}</div><button onclick="pickItem(${x.id})" style="background:#FF4D8D; color:#fff; border:none; padding:6px 10px; border-radius:10px; font-size:11px; font-weight:700;">Add</button></div>`).join("") || '<p style="text-align:center; padding:20px;">No saved items yet 🤍</p>'}
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function howToInstall() {
+      document.getElementById("sheet").innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="color:#C9184A;">📲 Add App to Home Screen</h3>
+          <button onclick="closeM()" style="border:none; background:none; font-size:20px;">✕</button>
+        </div>
+        <p style="font-size:13px; line-height:1.6; background:#FFE4EE; padding:12px; border-radius:12px;">
+          1. Tap Chrome's <b>3 dots (⋮)</b> at the top-right.<br>
+          2. Tap <b>"Add to Home screen"</b>.<br>
+          3. Tap <b>Add</b> — <b>Petal & Pearl</b> will appear on your phone's home screen like a real app! 👑
+        </p>
+        <button class="btn-main" onclick="closeM()">Got It!</button>
+      `;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeM() { document.getElementById("modal").classList.remove("open"); }
+
+    document.getElementById("heroImg").innerHTML = `<img src="${items[0].img}" style="width:100%; height:100%; object-fit:contain;">`;
+    drawCats(); draw(); sync();
+  </script>
+</body>
+</html>
+
+          
